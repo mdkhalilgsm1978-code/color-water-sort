@@ -78,16 +78,16 @@ function render(){
 function canPour(a,b){if(!a.length||b.length===CAP)return false;return !b.length||b[b.length-1]===a[a.length-1];}
 function tapTube(i){
   if(busy)return;audio.init();audio.startMusic();
-  if(selected===-1){if(tubes[i].length){selected=i;audio.place();vibrate(10);render();}return;}
-  if(selected===i){selected=-1;render();return;}
+  if(selected===-1){if(tubes[i].length){selected=i;audio.tap();vibrate(10);render();}return;}
+  if(selected===i){selected=-1;audio.tap();render();return;}
   const a=tubes[selected],b=tubes[i];
-  if(!canPour(a,b)){selected=tubes[i].length?i:-1;audio.over();vibrate(40);render();return;}
+  if(!canPour(a,b)){selected=tubes[i].length?i:-1;audio.invalid();vibrate(40);render();return;}
   history.push(JSON.stringify(tubes));
   const top=a[a.length-1];let run=1;
   for(let k=a.length-2;k>=0&&a[k]===top;k--)run++;
   const k=Math.min(run,CAP-b.length);
   tubes[selected]=a.slice(0,a.length-k);tubes[i]=b.concat(Array(k).fill(top));
-  selected=-1;moves++;audio.clear(1);vibrate(15);render();
+  selected=-1;moves++;audio.pour();if(tubes[i].length===CAP&&tubes[i].every(c=>c===top))setTimeout(()=>audio.splash(),280);vibrate(15);render();
   if(isSolved(tubes))setTimeout(win,450);
 }
 async function win(){
@@ -96,7 +96,7 @@ async function win(){
   save.coins+=reward;
   if((save.stars[level]||0)<stars)save.stars[level]=stars;
   if(level>=save.unlocked&&save.unlocked<TOTAL)save.unlocked=level+1;
-  persist();audio.voice(stars===3?'marvelous':'great');audio.coin();vibrate(80);
+  persist();audio.win();vibrate(80);
   $('winStars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);
   $('winInfo').innerHTML=`Moves <b>${moves}</b> · Par <b>${par}</b><br>+${reward} coins`;
   $('nextLevel').style.display=level<TOTAL?'':'none';

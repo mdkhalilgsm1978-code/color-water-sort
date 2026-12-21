@@ -1,0 +1,1 @@
+{"android": {"allowMixedContent": false}, "appId": "com.tanvir.colorwatersort", "appName": "Color Water Sort", "backgroundColor": "#140B33", "plugins": {"SplashScreen": {"backgroundColor": "#140B33", "launchShowDuration": 800, "showSpinner": false}}, "webDir": "dist"}

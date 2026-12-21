@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#140B33"><title>Color Water Sort</title>
+<link rel="stylesheet" href="/src/style.css"></head>
+<body class="overlay-open">
+<div id="app" class="hidden">
+  <header id="topbar">
+    <button id="homeBtn" class="iconbtn" aria-label="Home">⌂</button>
+    <div id="levelTitle">LEVEL 1</div>
+    <div class="pill gold"><img src="/assets/icon-coin.webp" alt=""><b id="coins">0</b></div>
+    <button id="settingsBtn" class="iconbtn" aria-label="Settings"><img src="/assets/icon-gear.webp" alt=""></button>
+  </header>
+  <div id="movesBar"><span id="moves">Moves: 0</span><span id="starsPreview">★★★</span></div>
+  <div id="board"></div>
+  <div id="tools">
+    <button id="undoBtn" class="tool"><span class="toolIcon">↩</span><span>Undo</span><small id="undoCount"></small></button>
+    <button id="restartBtn" class="tool"><span class="toolIcon">↻</span><span>Restart</span><small>Free</small></button>
+    <button id="addTubeBtn" class="tool"><span class="toolIcon">🧪</span><span>+ Tube</span><small id="addTubeCost"></small></button>
+    <button id="hintBtn" class="tool"><span class="toolIcon">💡</span><span>Hint</span><small id="hintCost"></small></button>
+  </div>
+  <div id="toast"></div>
+</div>
+<div id="menu" class="overlay">
+  <div class="cornerBtns">
+    <button id="menuMute" class="iconbtn" aria-label="Sound"><img src="/assets/icon-sound.webp" alt=""></button>
+    <button id="menuSettings" class="iconbtn" aria-label="Settings"><img src="/assets/icon-gear.webp" alt=""></button>
+  </div>
+  <div class="menuCard">
+    <img class="menuLogo" src="/assets/logo.webp" alt="Color Water Sort">
+    <div class="pill gold menuProgress" id="menuProgress">★ 0/360 · Level 1</div>
+    <div class="menuBtns">
+      <button id="playBtn" class="btn big green"><img src="/assets/icon-play.webp" alt=""><span id="playLabel">PLAY LEVEL 1</span></button>
+      <button id="menuLevels" class="btn big blue"><img src="/assets/icon-crown.webp" alt=""><span>LEVELS</span></button>
+      <button id="menuFree" class="btn big gold pulse"><img src="/assets/icon-gift.webp" alt=""><span>FREE +100 COINS</span></button>
+    </div>
+    <p class="hint">Tap a tube · Pour the water · Sort every color!</p>
+  </div>
+</div>
+<div id="levels" class="overlay hidden"><div class="card levelsCard">
+  <div class="levelsHead"><button id="levelsBack" class="iconbtn">‹</button><h1>LEVELS</h1>
+  <div class="pill gold">★ <b id="levelsStars">0</b>/360</div></div>
+  <p class="hint">120 levels — finish one to unlock the next!</p>
+  <div id="levelGrid"></div>
+</div></div>
+<div id="win" class="overlay hidden"><div class="card">
+  <h1>LEVEL COMPLETE!</h1><div id="winStars" class="winStars"></div>
+  <p class="popupScore" id="winInfo"></p>
+  <button id="nextLevel" class="btn big green"><img src="/assets/icon-play.webp" alt=""><span>Next Level</span></button>
+  <div class="btnRow">
+    <button id="winReplay" class="btn blue"><span>↻ Replay</span></button>
+    <button id="winLevels" class="btn blue"><span>Levels</span></button>
+    <button id="winHome" class="btn blue"><span>⌂ Home</span></button>
+  </div>
+</div></div>
+<div id="settings" class="overlay hidden"><div class="card">
+  <h1>SETTINGS</h1>
+  <button id="soundToggle" class="btn big blue"><span>Sound: ON</span></button>
+  <button id="musicToggle" class="btn big blue"><span>Music: ON</span></button>
+  <button id="vibrationToggle" class="btn big blue"><span>Vibration: ON</span></button>
+  <button id="closeSettings" class="btn big green"><span>Done</span></button>
+  <p class="version">Color Water Sort · Version 1.0.0</p>
+</div></div>
+<div id="adsterraBanner" class="adsterra-banner" aria-label="Advertisement">
+<script>atOptions={'key':'4532a4d857b9af4a476b45d4eafb090d','format':'iframe','height':50,'width':320,'params':{}};</script>
+<script src="https://www.highperformanceformat.com/4532a4d857b9af4a476b45d4eafb090d/invoke.js"></script>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body></html>
